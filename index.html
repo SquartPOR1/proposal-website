@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A romantic proposal website for Jean Rose Manzano">
+    <title>For Jean Rose</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Romantic Background -->
+    <div class="background-layer">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="floating-particles" id="particles"></div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <main class="main-wrapper" id="mainWrapper">
+        <!-- Phase 1: Foundation - Just the basic structure -->
+        <section class="hero-section" id="heroSection">
+            <div class="hero-content" id="heroContent">
+                <!-- Phase 2: Cinematic Intro -->
+                <div class="intro-sequence" id="introSequence">
+                    <div class="intro-line" id="introLine1">
+                        <span class="intro-greeting">Hey, </span><span class="intro-name" id="introName"></span><span class="intro-ellipsis">…</span>
+                    </div>
+                    <div class="intro-line" id="introLine2">
+                        I made something for you.
+                    </div>
+                    <div class="intro-line" id="introLine3">
+                        Something I've been wanting to say for a very long time.
+                    </div>
+                    <div class="intro-button-wrapper" id="introButtonWrapper">
+                        <button class="btn btn-primary btn-glow" id="enterStoryBtn">
+                            <span class="btn-text">ENTER OUR STORY</span>
+                            <span class="btn-heart">❤️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future sections will be added in later phases -->
+        <section class="memories-section" id="memoriesSection" style="display: none;">
+            <div class="section-content">
+                <header class="section-header">
+                    <h2 class="section-title">Our Memories ❤️</h2>
+                    <p class="section-subtitle" id="memoriesSubtitle1">Every picture holds a memory I never want to forget.</p>
+                    <p class="section-subtitle" id="memoriesSubtitle2">And somehow, every memory is better because you're in it.</p>
+                </header>
+
+                <div class="memory-bar-wrapper">
+                    <div class="memory-bar" id="memoryBar" role="list" aria-label="Our memories">
+                        <!-- Memory cards will be inserted here by JS -->
+                    </div>
+
+                    <!-- Scroll indicators -->
+                    <div class="scroll-indicator scroll-indicator-left" id="scrollLeftIndicator" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                    </div>
+                    <div class="scroll-indicator scroll-indicator-right" id="scrollRightIndicator" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+                    </div>
+                </div>
+
+                <p class="memory-bar-hint" id="memoryBarHint">← Swipe or scroll to explore →</p>
+
+                <button class="btn btn-primary btn-memories-continue" id="memoriesContinueBtn" style="display: none;">
+                    <span class="btn-text">Continue Our Story</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="story-section" id="storySection" style="display: none;">
+            <div class="section-content">
+                <header class="section-header">
+                    <h2 class="section-title">It All Started With You.</h2>
+                </header>
+
+                <div class="story-cards" id="storyCards" role="list">
+                    <!-- Story cards will be inserted here by JS -->
+                </div>
+
+                <button class="btn btn-primary btn-story-continue" id="storyContinueBtn" style="display: none;">
+                    <span class="btn-text">Continue Our Story</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="why-you-section" id="whyYouSection" style="display: none;">
+            <div class="section-content">
+                <header class="section-header">
+                    <h2 class="section-title">Jean Rose… Why You?</h2>
+                </header>
+
+                <div class="why-you-reasons" id="whyYouReasons" role="list">
+                    <!-- Reasons will be inserted here by JS -->
+                </div>
+
+                <div class="why-you-final" id="whyYouFinal" style="display: none;">
+                    <h2 class="why-you-final-text">Just because you're you. ❤️</h2>
+                </div>
+
+                <button class="btn btn-primary btn-why-continue" id="whyContinueBtn" style="display: none;">
+                    <span class="btn-text">Continue</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="heart-section" id="heartSection" style="display: none;">
+            <div class="section-content">
+                <header class="section-header">
+                    <h2 class="section-title">Tap the Heart ❤️</h2>
+                    <p class="section-subtitle">Each tap reveals something I love about us.</p>
+                </header>
+
+                <div class="heart-container" id="heartContainer">
+                    <div class="heart-wrapper">
+                        <button class="heart-btn" id="heartBtn" aria-label="Tap the heart">
+                            <svg class="heart-svg" viewBox="0 0 24 24" width="120" height="120">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                            <div class="heart-glow" id="heartGlow"></div>
+                        </button>
+                        <div class="heart-particles" id="heartParticles"></div>
+                    </div>
+                </div>
+
+                <div class="heart-messages" id="heartMessages" role="log" aria-live="polite">
+                    <!-- Messages will appear here -->
+                </div>
+
+                <p class="heart-hint" id="heartHint">Tap the heart <span class="heart-hint-count">(0/6)</span></p>
+
+                <button class="btn btn-primary btn-heart-continue" id="heartContinueBtn" style="display: none;">
+                    <span class="btn-text">Continue</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="letter-section" id="letterSection" style="display: none;">
+            <div class="section-content">
+                <header class="section-header">
+                    <h2 class="section-title">If I Could Tell You Everything…</h2>
+                </header>
+
+                <div class="letter-container" id="letterContainer">
+                    <div class="letter-paper" id="letterPaper">
+                        <div class="letter-text" id="letterText"></div>
+                    </div>
+                </div>
+
+                <div class="letter-final" id="letterFinal" style="display: none;">
+                    <h2 class="letter-final-text">Today. Tomorrow. And every day after that.</h2>
+                </div>
+
+                <button class="btn btn-primary btn-letter-continue" id="letterContinueBtn" style="display: none;">
+                    <span class="btn-text">Continue</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="promise-section" id="promiseSection" style="display: none;">
+            <div class="section-content">
+                <header class="section-header">
+                    <h2 class="section-title">Jean Rose, I want to make you a promise.</h2>
+                </header>
+
+                <div class="promises-list" id="promisesList" role="list">
+                    <!-- Promises will be inserted here by JS -->
+                </div>
+
+                <div class="promise-final" id="promiseFinal" style="display: none;">
+                    <h2 class="promise-final-text">I promise to choose you.</h2>
+                </div>
+
+                <button class="btn btn-primary btn-promise-continue" id="promiseContinueBtn" style="display: none;">
+                    <span class="btn-text">Continue</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="proposal-section" id="proposalSection" style="display: none;">
+            <div class="section-content">
+                <div class="proposal-sequence" id="proposalSequence">
+                    <div class="proposal-line" id="proposalLine1">There's just one thing left to ask…</div>
+                    <div class="proposal-line" id="proposalLine2">I LOVE YOU.</div>
+                    <div class="proposal-line" id="proposalLine3">More than yesterday.</div>
+                    <div class="proposal-line" id="proposalLine4">Less than tomorrow.</div>
+                    <div class="proposal-ring" id="proposalRing">
+                        <svg class="ring-svg" viewBox="0 0 100 100" width="180" height="180">
+                            <circle class="ring-band" cx="50" cy="50" r="40" fill="none" stroke="url(#ringGradient)" stroke-width="4"/>
+                            <circle class="ring-diamond" cx="50" cy="50" r="8" fill="url(#diamondGradient)"/>
+                            <defs>
+                                <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#e8c56d"/>
+                                    <stop offset="50%" stop-color="#f5c6d6"/>
+                                    <stop offset="100%" stop-color="#e8c56d"/>
+                                </linearGradient>
+                                <radialGradient id="diamondGradient" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="50%" stop-color="#e8b4c8"/>
+                                    <stop offset="100%" stop-color="#ffffff"/>
+                                </radialGradient>
+                            </defs>
+                        </svg>
+                        <div class="ring-glow" id="ringGlow"></div>
+                    </div>
+                    <div class="proposal-line proposal-name" id="proposalLine5">JEAN ROSE MANZANO…</div>
+                    <div class="proposal-line proposal-question" id="proposalLine6">WILL YOU MARRY ME? 💍</div>
+                    <div class="proposal-subtext" id="proposalSubtext">Will you spend the rest of your life creating memories with me?</div>
+                </div>
+
+                <button class="btn btn-primary btn-proposal-continue" id="proposalContinueBtn" style="display: none;">
+                    <span class="btn-text">Continue</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="yes-no-section" id="yesNoSection" style="display: none;">
+            <div class="section-content">
+                <div class="yes-no-container" id="yesNoContainer">
+                    <h2 class="yes-no-question">Will you marry me?</h2>
+                    <div class="button-group" id="buttonGroup">
+                        <button class="btn btn-yes" id="yesBtn">
+                            <span class="btn-text">YESSSS ❤️</span>
+                        </button>
+                        <button class="btn btn-no" id="noBtn">
+                            <span class="btn-text">NO 😭</span>
+                        </button>
+                    </div>
+                    <p class="no-message" id="noMessage" hidden></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="celebration-section" id="celebrationSection" style="display: none;">
+            <div class="section-content">
+                <div class="celebration-content" id="celebrationContent">
+                    <div class="celebration-hearts" id="celebrationHearts"></div>
+                    <div class="celebration-confetti" id="celebrationConfetti"></div>
+                    <div class="celebration-fireworks" id="celebrationFireworks"></div>
+                    <div class="celebration-text" id="celebrationText">
+                        <h1 class="celebration-main" id="celebrationMain">ILOVEYOUUUUUUUUUUUUU ❤️❤️❤️</h1>
+                        <h2 class="celebration-sub" id="celebrationSub">JEAN ROSE SAID YES!!!</h2>
+                        <h3 class="celebration-final" id="celebrationFinal">I'M THE LUCKIEST PERSON ALIVE.</h3>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-celebration-continue" id="celebrationContinueBtn" style="display: none;">
+                    <span class="btn-text">Continue</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="final-section" id="finalSection" style="display: none;">
+            <div class="section-content">
+                <div class="final-content" id="finalContent">
+                    <h1 class="final-title">Our Forever Starts Here.</h1>
+                    <div class="final-letter" id="finalLetter">
+                        <p>Thank you for choosing me.</p>
+                        <p>Thank you for being part of my life.</p>
+                        <p>Thank you for every laugh, every memory, every conversation, and every little moment we've shared.</p>
+                        <p>I don't know exactly what the future will look like…</p>
+                        <p>But I know who I want beside me when I find out.</p>
+                        <p class="final-you">You.</p>
+                        <p class="final-always">Always you. ❤️</p>
+                    </div>
+                    <h2 class="final-love">I LOVE YOU, JEAN ROSE MANZANO.</h2>
+                    <h3 class="final-forever">Forever?</h3>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Music Control (Phase 13) -->
+    <div class="music-control" id="musicControl" style="display: none;">
+        <button class="music-btn" id="musicBtn" aria-label="Play music">
+            <svg class="music-icon" viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+            </svg>
+            <svg class="music-icon paused" viewBox="0 0 24 24" width="24" height="24">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Easter Egg Hidden Heart (Phase 14) -->
+    <button class="easter-egg-heart" id="easterEggHeart" aria-label="Secret heart">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="#e8b4c8">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </button>
+
+    <!-- Easter Egg Modal (Phase 14) -->
+    <div class="easter-egg-modal" id="easterEggModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="easter-egg-overlay" id="easterEggOverlay"></div>
+        <div class="easter-egg-content">
+            <div class="easter-egg-heart-icon">❤️</div>
+            <p class="easter-egg-message" id="easterEggMessage"></p>
+            <button class="btn btn-primary easter-egg-close" id="easterEggClose">Continue</button>
+        </div>
+    </div>
+
+    <!-- Lightbox for photos (Phase 3) -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="lightbox-overlay" id="lightboxOverlay"></div>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">
+            <svg viewBox="0 0 24 24" width="32" height="32"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" width="32" height="32"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        </button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" width="32" height="32"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+        </button>
+        <div class="lightbox-content">
+            <img class="lightbox-image" id="lightboxImage" alt="">
+            <div class="lightbox-info">
+                <p class="lightbox-caption" id="lightboxCaption"></p>
+                <p class="lightbox-date" id="lightboxDate"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
