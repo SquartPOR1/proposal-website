@@ -1052,7 +1052,7 @@
             { el: elements.proposalLine2, text: proposal.loveDeclaration || "I LOVE YOU." },
             { el: elements.proposalLine3, text: proposal.moreThan || "More than yesterday." },
             { el: elements.proposalLine4, text: proposal.lessThan || "Less than tomorrow." },
-            { el: elements.proposalLine5, text: proposal.name || "JEAN ROSE MANZANO…" },
+            { el: elements.proposalLine5, text: proposal.name || "SWEETHEART (JEAN ROSE MANZANO)…" },
             { el: elements.proposalLine6, text: proposal.question || "WILL YOU MARRY ME? 💍" },
             { el: elements.proposalSubtext, text: proposal.subtext || "Will you spend the rest of your life creating memories with me?" }
         ];
@@ -1328,7 +1328,7 @@
                 "Please say yes... 🥺",
                 "I'll ask again until you say yes! 😤",
                 "Just kidding... but really, please? 🥺",
-                "Jean Rose... 🥺",
+                "SweetHeart (Jean Rose)... 🥺",
                 "I'm not taking no for an answer! 😤❤️"
             ];
             const messageIndex = Math.min(noButtonAttempts - 1, messages.length - 1);
@@ -1576,7 +1576,7 @@
         if (!elements.easterEggModal || !elements.easterEggMessage) return;
 
         const messages = CONFIG.easterEgg?.messages || [
-            "Psst… Jean Rose…",
+            "Psst… SweetHeart (Jean Rose)…",
             "I love you more than I probably tell you.",
             "Okay, now go back to the proposal. ❤️"
         ];

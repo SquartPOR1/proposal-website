@@ -74,6 +74,7 @@
     --shadow-glow: 0 0 40px rgba(139, 26, 58, 0.3);
     --shadow-glow-strong: 0 0 80px rgba(139, 26, 58, 0.4);
     --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --animationDuration: 5s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -82,6 +83,31 @@
         --transition-base: 0ms;
         --transition-slow: 0ms;
         --transition-slower: 0ms;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .gradient-orb,
+    .floating-particles,
+    .floating-heart,
+    .btn-glow::after,
+    .heart-svg,
+    .ring-svg,
+    .proposal-line,
+    .heart-btn,
+    .celebration-heart,
+    .celebration-confetti-piece,
+    .celebration-firework,
+    .heart-glow,
+    .memory-card:hover .memory-card-image {
+        animation: none !important;
+        transform: none !important;
     }
 }
 
@@ -244,7 +270,7 @@ body {
 /* --- Section Base --- */
 section {
     width: 100%;
-    min-height: 100vh;
+    min-height: auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -252,8 +278,12 @@ section {
     position: relative;
 }
 
+.hero-section {
+    min-height: 100vh;
+}
+
 .section-content {
-    max-width: 900px;
+    max-width: 760px;
     width: 100%;
     text-align: center;
 }
@@ -738,6 +768,27 @@ h1, h2, h3, h4, h5, h6 {
     max-width: 100%;
 }
 
+.memory-bar-wrapper::before,
+.memory-bar-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.memory-bar-wrapper::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--color-deep-black) 0%, transparent 100%);
+}
+
+.memory-bar-wrapper::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--color-deep-black) 0%, transparent 100%);
+}
+
 .memory-bar {
     display: flex;
     gap: var(--space-lg);
@@ -967,12 +1018,6 @@ h1, h2, h3, h4, h5, h6 {
 @media (max-width: 768px) {
     .memory-bar-hint {
         display: block;
-    }
-}
-
-@media (min-width: 769px) {
-    .memory-bar-hint {
-        display: none;
     }
 }
 
@@ -1838,12 +1883,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .proposal-name {
-    font-size: var(--text-3xl) !important;
+    font-size: var(--text-3xl);
     letter-spacing: 0.1em;
 }
 
 .proposal-question {
-    font-size: var(--text-3xl) !important;
+    font-size: var(--text-3xl);
     font-weight: 700;
     animation: question-pulse 2s ease-in-out infinite;
 }
@@ -1854,10 +1899,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .proposal-subtext {
-    font-family: var(--font-body) !important;
-    font-size: var(--text-lg) !important;
-    font-weight: 300 !important;
-    color: var(--color-text-secondary) !important;
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    font-weight: 300;
+    color: var(--color-text-secondary);
     max-width: 600px;
     line-height: 1.6;
     margin-top: var(--space-md);

@@ -8,7 +8,7 @@
 const CONFIG = {
     // Personal Information
     relationship: {
-        herName: "Jean Rose Manzano",
+        herName: "SweetHeart (Jean Rose Manzano)",
         myName: "MY NAME",
         anniversaryDate: "YYYY-MM-DD", // Optional: your anniversary
         firstMeetingDate: "YYYY-MM-DD" // Optional: when you first met
@@ -16,7 +16,7 @@ const CONFIG = {
 
     // Website Content
     content: {
-        siteTitle: "For Jean Rose",
+        siteTitle: "For SweetHeart (Jean Rose Manzano)",
         siteDescription: "A love story made just for you"
     },
 
@@ -97,7 +97,7 @@ const CONFIG = {
     ],
 
     // Love Letter (Phase 7)
-    loveLetter: `Jean Rose,
+    loveLetter: `SweetHeart (Jean Rose),
 
 from the moment you walked into my life, everything changed.
 
@@ -129,7 +129,7 @@ Today. Tomorrow. And every day after that.`,
         loveDeclaration: "I LOVE YOU.",
         moreThan: "More than yesterday.",
         lessThan: "Less than tomorrow.",
-        name: "JEAN ROSE MANZANO…",
+        name: "SWEETHEART (JEAN ROSE MANZANO)…",
         question: "WILL YOU MARRY ME? 💍",
         subtext: "Will you spend the rest of your life creating memories with me?"
     },
@@ -138,7 +138,7 @@ Today. Tomorrow. And every day after that.`,
     easterEgg: {
         requiredClicks: 5,
         messages: [
-            "Psst… Jean Rose…",
+            "Psst… SweetHeart (Jean Rose)…",
             "I love you more than I probably tell you.",
             "Okay, now go back to the proposal. ❤️"
         ]
